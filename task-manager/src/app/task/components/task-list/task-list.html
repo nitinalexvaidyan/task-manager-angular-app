@@ -1,4 +1,12 @@
 <div class="task-list-container">
   <h2>My Tasks</h2>
-  <p class="text-center">Task list will appear here...</p>
+  
+  <!-- Loop through tasks -->
+  <app-task-item 
+    *ngFor="let task of tasks" 
+    [task]="task"
+    (deleteTask)="onDeleteTask($event)">
+  </app-task-item>
+
+  <p *ngIf="tasks.length === 0">No tasks found!</p>
 </div>
