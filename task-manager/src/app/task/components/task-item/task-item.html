@@ -1,6 +1,6 @@
 <div class="task-item">
-  <h3>{{ task.title }}</h3>
-  <p>{{ task.description }}</p>
-  <p>Status: {{ task.completed ? '✅ Completed' : '❌ Pending' }}</p>
+  <h3>{{ task ? task.id+'.'+task.title : "Task Template - Title" }}</h3>
+  <p>{{ task ? task.description : "Description" }}</p>
+  <p>Status: {{ task ? (task.completed ? '✅ Completed' : '❌ Pending') : "✅ Completed or ❌ Pending" }}</p>
   <button (click)="onDelete()">Delete</button>
 </div>

@@ -14,7 +14,7 @@ export class TaskItem implements OnInit {
       @Output() deleteTask = new EventEmitter(); // Emit event
 
       onDelete(): void {
-        this.deleteTask.emit(this.task.id);
+        this.deleteTask.emit(this.task?.id);
       }
       ngOnInit(): void {
       console.log('TaskItemComponent initialized');

@@ -12,11 +12,16 @@ import { CommonModule } from '@angular/common';
   styleUrl: './task-list.scss',
 })
 export class TaskList implements OnInit {
-    tasks: Task[] = [
+  // ___ class variables ___
+  newTaskTitle: string = ""
+  newTaskStatus: boolean = true
+  newTaskDesc: string = ""
+
+  tasks: Task[] = [
     {
       id: 1,
-      title: 'Learn Angular',
-      description: 'Complete Day 1 & 2 labs',
+      title: 'Learn Angular Basics',
+      description: 'Complete basics learing in the Day 1 & 2 labs',
       completed: false,
       createdAt: new Date()
     },
@@ -29,16 +34,35 @@ export class TaskList implements OnInit {
     },
     {
       id: 3,
-      title: 'Build API 3',
-      description: 'Setup FastAPI backend 3',
+      title: 'Capstone Project',
+      description: 'Attempt the capstone project and complete the training',
       completed: true,
       createdAt: new Date()
     }
   ];
 
-  constructor() { }
+  // ___ Initialisation of component ___
   ngOnInit(): void {
     console.log('TaskListComponent initialized');
+  }
+  
+  // ___ Class methods ___
+  addTask() {
+    if (this.newTaskTitle) {
+      const newTask: Task = {
+        id: this.tasks.length + 1,
+        title: this.newTaskTitle,
+        description: this.newTaskDesc || 'New task',
+        completed: this.newTaskStatus,
+        createdAt: new Date()
+      };
+      this.tasks.push(newTask);
+      // Reset inputs
+      this.newTaskTitle = ''; 
+      this.newTaskDesc = '';
+    }else{
+      console.log("No validf title names provided")
+    }
   }
 
   onDeleteTask(id: number) {
