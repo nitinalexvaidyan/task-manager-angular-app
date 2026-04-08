@@ -3,6 +3,8 @@ import { FormsModule } from '@angular/forms';
 import {Task} from './../../models/task.model'
 import { TaskItem } from '../task-item/task-item'; 
 import { CommonModule } from '@angular/common';
+import { TaskService } from '../../services/task';
+import { retry } from 'rxjs/operators';
 
 @Component({
   selector: 'app-task-list',
@@ -17,55 +19,69 @@ export class TaskList implements OnInit {
   newTaskStatus: boolean = true
   newTaskDesc: string = ""
 
-  tasks: Task[] = [
-    {
-      id: 1,
-      title: 'Learn Angular Basics',
-      description: 'Complete basics learing in the Day 1 & 2 labs',
-      completed: false,
-      createdAt: new Date()
-    },
-    {
-      id: 2,
-      title: 'Build API',
-      description: 'Setup FastAPI backend',
-      completed: true,
-      createdAt: new Date()
-    },
-    {
-      id: 3,
-      title: 'Capstone Project',
-      description: 'Attempt the capstone project and complete the training',
-      completed: true,
-      createdAt: new Date()
-    }
-  ];
+  tasks: Task[] = [];
+  loading: boolean = false;
+  error: string | null = null;
 
   // ___ Initialisation of component ___
-  ngOnInit(): void {
-    console.log('TaskListComponent initialized');
+  constructor(private taskService: TaskService) {
+    console.log("task-list component constructor initialised ...")
   }
+
+  ngOnInit(): void {
+    console.log('TaskListComponent ngoninit initialized');
+    this.loadTasks();
+  }
+
   
   // ___ Class methods ___
   addTask() {
     if (this.newTaskTitle) {
       const newTask: Task = {
-        id: this.tasks.length + 1,
+        id: this.tasks.length +1, // backend will assign
         title: this.newTaskTitle,
         description: this.newTaskDesc || 'New task',
         completed: this.newTaskStatus,
         createdAt: new Date()
       };
-      this.tasks.push(newTask);
-      // Reset inputs
-      this.newTaskTitle = ''; 
-      this.newTaskDesc = '';
-    }else{
-      console.log("No validf title names provided")
+
+      this.taskService.createTask(newTask)
+        .subscribe({
+          next: () => {
+            this.loadTasks(); // reload from API
+            this.newTaskTitle = '';
+            this.newTaskDesc = '';
+          },
+          error: (err) => {
+            console.error(err);
+          }
+        });
     }
   }
 
+  loadTasks() {
+    this.loading = true;
+    this.error = null;
+
+    this.taskService.getTasks()
+      .pipe(retry(3)) // retry logic
+      .subscribe({
+        next: (data) => {
+          this.tasks = data;
+          this.loading = false;
+        },
+        error: (err) => {
+          console.error(err);
+          this.error = 'Failed to load tasks';
+          this.loading = false;
+        }
+      });
+  }
+
   onDeleteTask(id: number) {
-    this.tasks = this.tasks.filter(task => task.id !== id);
+    this.taskService.deleteTask(id)
+      .subscribe(() => {
+        this.loadTasks();
+      });
   }
 }
