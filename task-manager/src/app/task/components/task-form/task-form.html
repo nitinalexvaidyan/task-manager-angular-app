@@ -1,0 +1,11 @@
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+  <input formControlName="title" placeholder="Title" />
+
+  @if (f['title'].invalid && f['title'].touched) {
+    <p>Title min 3 chars</p>
+  }
+
+  <input formControlName="description" placeholder="Description" />
+
+  <button type="submit" [disabled]="taskForm.invalid">Create Task</button>
+</form>

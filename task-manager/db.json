@@ -20,27 +20,6 @@
       "description": "Attempt the capstone project and complete the training",
       "completed": false,
       "createdAt": "2026-03-01T00:00:00.000Z"
-    },
-    {
-      "id": "-JYtctxPUrA",
-      "title": "noew taskhcghc",
-      "description": "hvhv",
-      "completed": false,
-      "createdAt": "2026-04-02T02:49:46.677Z"
-    },
-    {
-      "id": "E363zVuZKF4",
-      "title": "sdAD",
-      "description": "Dd",
-      "completed": false,
-      "createdAt": "2026-04-02T02:50:56.629Z"
-    },
-    {
-      "id": "bXDKUGciKSo",
-      "title": "Sample task",
-      "description": "No Desc",
-      "completed": false,
-      "createdAt": "2026-04-08T11:44:00.506Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

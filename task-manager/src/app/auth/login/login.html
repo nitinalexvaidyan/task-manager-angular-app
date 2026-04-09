@@ -1,2 +1,15 @@
-<button (click)="onLoginSuccess()">Login</button>
-<!-- <button (click)="onLogout()">Logout</button> -->
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <input type="email" formControlName="email" placeholder="Email" />
+
+  @if (f['email'].invalid && f['email'].touched) {
+    <p>Email invalid</p>
+  }
+
+  <input type="password" formControlName="password" placeholder="Password" />
+
+  @if (f['password'].invalid && f['password'].touched) {
+    <p>Password min 6 chars</p>
+  }
+
+  <button type="submit" [disabled]="loginForm.invalid">Login</button>
+</form>

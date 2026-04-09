@@ -4,12 +4,17 @@ import { authGuard } from '../app/guards/auth-guard';
 export const routes: Routes = [
   {
     path: 'login',
-    loadComponent: () => import('./auth/login/login').then((m) => m.Login),
+    loadComponent: () => import('./auth/login/login').then((m) => m.LoginComponent),
   },
   {
     path: 'tasks',
     loadComponent: () => import('./task/components/task-list/task-list').then((m) => m.TaskList),
     canActivate: [authGuard],
+  },
+  {
+    path: 'create-task',
+    loadComponent: () =>
+      import('./task/components/task-form/task-form').then((m) => m.TaskFormComponent),
   },
   // {
   //   path: 'tasks/:id',

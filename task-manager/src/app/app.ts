@@ -5,7 +5,7 @@ import { RouterOutlet, RouterLink, RouterLinkActive, RouterModule } from '@angul
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Navbar, RouterModule],
+  imports: [RouterOutlet, Navbar, RouterModule],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

@@ -1,19 +1,11 @@
 <div class="task-list-container">
+  <!-- 
   <h2>Add Tasks</h2>
-
   <div class="add-task-form">
+    <input type="text" [(ngModel)]="newTaskTitle" placeholder="New task title" />
 
-    <input 
-      type="text" 
-      [(ngModel)]="newTaskTitle" 
-      placeholder="New task title" />
-    
-      <input 
-      type="text" 
-      [(ngModel)]="newTaskDesc" 
-      placeholder="New task description" />
+    <input type="text" [(ngModel)]="newTaskDesc" placeholder="New task description" />
 
-    <!-- Dropdown for Task Status -->
     <select [(ngModel)]="newTaskStatus" placeholder="Task status">
       <option [ngValue]="true">Completed</option>
       <option [ngValue]="false">Pending</option>
@@ -21,15 +13,12 @@
 
     <button (click)="addTask()">Add</button>
   </div>
+  -->
 
   <h2>My Tasks</h2>
   <!-- Loop through tasks -->
-  <app-task-item 
-    *ngFor="let task of tasks" 
-    [task]="task"
-    (deleteTask)="onDeleteTask($event)">
+  <app-task-item *ngFor="let task of tasks" [task]="task" (deleteTask)="onDeleteTask($event)">
   </app-task-item>
 
   <p *ngIf="tasks.length === 0">No tasks found!</p>
 </div>
-
