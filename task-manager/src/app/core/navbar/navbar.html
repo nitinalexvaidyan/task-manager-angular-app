@@ -2,11 +2,10 @@
   <div class="navbar-brand">
     <h1>📋 Task Manager</h1>
   </div>
-
   <div class="navbar-links">
-    <a routerLink="/tasks" routerLinkActive="active" *ngIf="isAuthenticated"> Tasks </a>
-    <a routerLink="/create-task" routerLinkActive="active" *ngIf="isAuthenticated">Create Task</a>
-    <!-- <a routerLink="/login" routerLinkActive="active" *ngIf="!isAuthenticated"> Login </a> -->
+    <a routerLink="/tasks" *ngIf="isAuthenticated">Tasks</a>
+    <a routerLink="/create-task" *ngIf="isAuthenticated">Create Task</a>
+    <a routerLink="/login" *ngIf="!isAuthenticated">Login</a>
     <button (click)="onLogout()" *ngIf="isAuthenticated">Logout</button>
   </div>
 </nav>

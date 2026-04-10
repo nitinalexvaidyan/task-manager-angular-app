@@ -1,11 +1,11 @@
 <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-  <input type="email" formControlName="email" placeholder="Email" />
+  <input type="email" formControlName="email" placeholder="EmailPH" />
 
   @if (f['email'].invalid && f['email'].touched) {
     <p>Email invalid</p>
   }
 
-  <input type="password" formControlName="password" placeholder="Password" />
+  <input type="password" formControlName="password" placeholder="PasswordPH" />
 
   @if (f['password'].invalid && f['password'].touched) {
     <p>Password min 6 chars</p>

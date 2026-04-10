@@ -30,14 +30,25 @@ export class LoginComponent {
 
   onSubmit() {
     this.submitted = true;
-
     if (this.loginForm.invalid) return;
-
     this.loading = true;
 
-    // fake login
-    this.authService.setToken('dummy-token');
+    const email = this.f['email'].value!;
+    const password = this.f['password'].value!;
 
-    this.router.navigate(['/tasks']);
+    this.authService.login(email, password).subscribe({
+      next: (token) => {
+        // 🔥 update global state
+        this.authService.setToken(token);
+        this.router.navigate(['/tasks']);
+      },
+      error: (err) => {
+        console.error('Login failed', err);
+        this.loading = false;
+      },
+      complete: () => {
+        this.loading = false;
+      },
+    });
   }
 }
