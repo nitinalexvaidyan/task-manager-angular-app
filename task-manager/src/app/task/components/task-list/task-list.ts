@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {Task} from './../../models/task.model'
-import { TaskItem } from '../task-item/task-item'; 
+import { Task } from './../../models/task.model';
+import { TaskItem } from '../task-item/task-item';
 import { CommonModule } from '@angular/common';
 import { TaskService } from '../../services/task';
 import { retry } from 'rxjs/operators';
@@ -15,9 +15,9 @@ import { retry } from 'rxjs/operators';
 })
 export class TaskList implements OnInit {
   // ___ class variables ___
-  newTaskTitle: string = ""
-  newTaskStatus: boolean = true
-  newTaskDesc: string = ""
+  newTaskTitle: string = '';
+  newTaskStatus: boolean = true;
+  newTaskDesc: string = '';
 
   tasks: Task[] = [];
   loading: boolean = false;
@@ -25,37 +25,35 @@ export class TaskList implements OnInit {
 
   // ___ Initialisation of component ___
   constructor(private taskService: TaskService) {
-    console.log("task-list component constructor initialised ...")
+    console.log('task-list component constructor initialised ...');
+    this.loadTasks();
   }
 
   ngOnInit(): void {
     console.log('TaskListComponent ngoninit initialized');
-    this.loadTasks();
   }
 
-  
   // ___ Class methods ___
   addTask() {
     if (this.newTaskTitle) {
       const newTask: Task = {
-        id: this.tasks.length +1, // backend will assign
+        id: this.tasks.length + 1, // backend will assign
         title: this.newTaskTitle,
         description: this.newTaskDesc || 'New task',
         completed: this.newTaskStatus,
-        createdAt: new Date()
+        createdAt: new Date(),
       };
 
-      this.taskService.createTask(newTask)
-        .subscribe({
-          next: () => {
-            this.loadTasks(); // reload from API
-            this.newTaskTitle = '';
-            this.newTaskDesc = '';
-          },
-          error: (err) => {
-            console.error(err);
-          }
-        });
+      this.taskService.createTask(newTask).subscribe({
+        next: () => {
+          this.loadTasks(); // reload from API
+          this.newTaskTitle = '';
+          this.newTaskDesc = '';
+        },
+        error: (err) => {
+          console.error(err);
+        },
+      });
     }
   }
 
@@ -63,7 +61,8 @@ export class TaskList implements OnInit {
     this.loading = true;
     this.error = null;
 
-    this.taskService.getTasks()
+    this.taskService
+      .getTasks()
       .pipe(retry(3)) // retry logic
       .subscribe({
         next: (data) => {
@@ -74,14 +73,13 @@ export class TaskList implements OnInit {
           console.error(err);
           this.error = 'Failed to load tasks';
           this.loading = false;
-        }
+        },
       });
   }
 
   onDeleteTask(id: number) {
-    this.taskService.deleteTask(id)
-      .subscribe(() => {
-        this.loadTasks();
-      });
+    this.taskService.deleteTask(id).subscribe(() => {
+      this.loadTasks();
+    });
   }
 }

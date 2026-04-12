@@ -16,6 +16,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./task/components/task-form/task-form').then((m) => m.TaskFormComponent),
   },
+  {
+    path: 'search',
+    loadComponent: () => import('./task/components/search/search').then((m) => m.SearchComponent),
+  },
   // {
   //   path: 'tasks/:id',
   //   loadComponent: () =>

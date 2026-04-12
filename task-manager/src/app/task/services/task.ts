@@ -5,14 +5,13 @@ import { Task } from '../models/task.model';
 import { environment } from '../../../environments/environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TaskService {
-
   private apiUrl = `${environment.apiUrl}/tasks`;
 
   constructor(private http: HttpClient) {
-    console.log("task service initialised...")
+    console.log('task service initialised...');
   }
 
   // ✅ 3.5 Get All Tasks
@@ -38,5 +37,10 @@ export class TaskService {
   // ✅ 3.9 Delete Task
   deleteTask(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  // ✅ Search Task
+  searchTasks(term: string) {
+    return this.http.get<any[]>(`${this.apiUrl}?title=${term}`);
   }
 }

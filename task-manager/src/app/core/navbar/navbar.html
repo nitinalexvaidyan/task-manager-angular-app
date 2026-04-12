@@ -5,6 +5,7 @@
   <div class="navbar-links">
     <a routerLink="/tasks" *ngIf="isAuthenticated">Tasks</a>
     <a routerLink="/create-task" *ngIf="isAuthenticated">Create Task</a>
+    <a routerLink="/search" *ngIf="isAuthenticated">Search Task</a>
     <a routerLink="/login" *ngIf="!isAuthenticated">Login</a>
     <button (click)="onLogout()" *ngIf="isAuthenticated">Logout</button>
   </div>
