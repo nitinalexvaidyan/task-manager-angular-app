@@ -9,4 +9,7 @@
     <a routerLink="/login" *ngIf="!isAuthenticated">Login</a>
     <button (click)="onLogout()" *ngIf="isAuthenticated">Logout</button>
   </div>
+  @if (message) {
+    <div class="notification">{{ message }}</div>
+  }
 </nav>

@@ -1,16 +1,17 @@
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import {
-  Subject,
   debounceTime,
   distinctUntilChanged,
   switchMap,
   catchError,
   of,
-  retry,
-  takeUntil,
-  filter,
+  Observable,
+  tap,
+  map,
+  combineLatest,
+  startWith,
 } from 'rxjs';
 import { TaskService } from '../../services/task';
 import { Task } from '../../models/task.model';
@@ -22,48 +23,67 @@ import { TaskItem } from '../../components/task-item/task-item';
   imports: [CommonModule, ReactiveFormsModule, TaskItem],
   templateUrl: './search.html',
 })
-export class SearchComponent implements OnInit, OnDestroy {
+export class SearchComponent implements OnInit {
   private taskService = inject(TaskService);
+
+  // 🔥 Inputs
   searchControl = new FormControl('');
-  tasks: Task[] = [];
+  filterControl = new FormControl<'all' | 'completed' | 'pending'>('all');
+
+  // 🔥 Output stream
+  tasks$!: Observable<Task[]>;
+
   loading = false;
   error: string | null = null;
 
-  private destroy$ = new Subject<void>();
-
   ngOnInit(): void {
-    this.searchControl.valueChanges
-      .pipe(
-        filter((val): val is string => val !== null),
-        debounceTime(300), // wait typing
-        distinctUntilChanged(), // avoid duplicates
-        switchMap((term: string) => {
-          this.loading = true;
-          this.error = null;
+    this.tasks$ = combineLatest([
+      this.searchControl.valueChanges.pipe(startWith('')),
+      this.filterControl.valueChanges.pipe(startWith('all')),
+    ]).pipe(
+      debounceTime(300),
 
-          if (!term || term.length < 2) {
-            this.loading = false;
-            return of([]);
-          }
-          return this.taskService.searchTasks(term);
-        }),
-        retry(2),
-        catchError((err) => {
-          console.error(err);
-          this.error = 'Search failed';
+      distinctUntilChanged(),
+
+      switchMap(([term, filter]) => {
+        this.loading = true;
+        this.error = null;
+
+        if (!term || term.length < 2) {
           this.loading = false;
           return of([]);
-        }),
-        takeUntil(this.destroy$),
-      )
-      .subscribe((results) => {
-        this.tasks = results;
-        this.loading = false;
-      });
-  }
+        }
 
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
+        return this.taskService.searchTasks(term);
+      }),
+
+      // 🔥 Apply filter
+      map((tasks) => {
+        const filter = this.filterControl.value;
+
+        if (filter === 'completed') {
+          return tasks.filter((t) => t.completed);
+        }
+
+        if (filter === 'pending') {
+          return tasks.filter((t) => !t.completed);
+        }
+
+        return tasks;
+      }),
+
+      // 🔥 Side effect
+      tap((tasks) => {
+        console.log('Tasks received:', tasks.length);
+        this.loading = false;
+      }),
+
+      catchError((err) => {
+        console.error(err);
+        this.error = 'Search failed';
+        this.loading = false;
+        return of([]);
+      }),
+    );
   }
 }

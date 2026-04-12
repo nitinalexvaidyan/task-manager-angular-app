@@ -1,39 +1,32 @@
 {
   "tasks": [
     {
-      "id": 1,
+      "id": "1",
       "title": "Learn Angular Basics",
       "description": "Complete basics learing in the Day 1 & 2 labs",
       "completed": false,
       "createdAt": "2026-01-01T00:00:00.000Z"
     },
     {
-      "id": 2,
+      "id": "2",
       "title": "Build API",
       "description": "Setup FastAPI backend",
       "completed": false,
       "createdAt": "2026-02-01T00:00:00.000Z"
     },
     {
-      "id": 3,
+      "id": "3",
       "title": "Capstone Project",
       "description": "Attempt the capstone project and complete the training",
       "completed": false,
       "createdAt": "2026-03-01T00:00:00.000Z"
     },
     {
-      "id": 4,
-      "title": "aaaaaaaa",
-      "description": "bbbbbbb",
+      "id": "ZNwt750SGFA",
+      "title": "ggigigig",
+      "description": "gggghg",
       "completed": false,
-      "createdAt": "2026-04-09T12:43:21.476Z"
-    },
-    {
-      "id": 5,
-      "title": "csacas",
-      "description": "acascaacacaccacacacsaccscascascas",
-      "completed": false,
-      "createdAt": "2026-04-09T12:44:15.352Z"
+      "createdAt": "2026-04-12T09:32:41.708Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

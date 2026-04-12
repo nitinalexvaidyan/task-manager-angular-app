@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Task } from './../../models/task.model';
 import { TaskItem } from '../task-item/task-item';
 import { CommonModule } from '@angular/common';
 import { TaskService } from '../../services/task';
 import { retry } from 'rxjs/operators';
+import { NotificationService } from '../../../core/services/notification';
 
 @Component({
   selector: 'app-task-list',
@@ -23,14 +24,16 @@ export class TaskList implements OnInit {
   loading: boolean = false;
   error: string | null = null;
 
+  private notificationService = inject(NotificationService);
+
   // ___ Initialisation of component ___
   constructor(private taskService: TaskService) {
     console.log('task-list component constructor initialised ...');
-    this.loadTasks();
   }
 
   ngOnInit(): void {
     console.log('TaskListComponent ngoninit initialized');
+    this.loadTasks();
   }
 
   // ___ Class methods ___
@@ -46,6 +49,7 @@ export class TaskList implements OnInit {
 
       this.taskService.createTask(newTask).subscribe({
         next: () => {
+          this.notificationService.notify('Task created successfully ✅');
           this.loadTasks(); // reload from API
           this.newTaskTitle = '';
           this.newTaskDesc = '';
@@ -68,6 +72,7 @@ export class TaskList implements OnInit {
         next: (data) => {
           this.tasks = data;
           this.loading = false;
+          this.notificationService.notify('Task fetched successfully ✅');
         },
         error: (err) => {
           console.error(err);

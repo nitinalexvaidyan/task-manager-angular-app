@@ -3,6 +3,7 @@ import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../auth/services/auth';
 import { Subject, takeUntil } from 'rxjs';
+import { NotificationService } from '../../core/services/notification';
 
 @Component({
   selector: 'app-navbar',
@@ -14,6 +15,9 @@ import { Subject, takeUntil } from 'rxjs';
 export class Navbar implements OnInit, OnDestroy {
   private authService = inject(AuthService);
   private router = inject(Router);
+  private notificationService = inject(NotificationService);
+
+  message: string | null = null;
 
   isAuthenticated = false;
 
@@ -28,6 +32,11 @@ export class Navbar implements OnInit, OnDestroy {
       .subscribe((state) => {
         this.isAuthenticated = state.isAuthenticated;
       });
+
+    this.notificationService.notification$.pipe(takeUntil(this.destroy$)).subscribe((msg) => {
+      this.message = msg;
+      setTimeout(() => (this.message = null), 2000); // auto clear after 2 sec
+    });
   }
 
   onLogout(): void {
