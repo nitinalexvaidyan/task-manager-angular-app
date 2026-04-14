@@ -1,5 +1,4 @@
-<div class="task-list-container">
-  <!-- 
+<!-- <div class="task-list-container">
   <h2>Add Tasks</h2>
   <div class="add-task-form">
     <input type="text" [(ngModel)]="newTaskTitle" placeholder="New task title" />
@@ -13,12 +12,27 @@
 
     <button (click)="addTask()">Add</button>
   </div>
-  -->
 
   <h2>My Tasks</h2>
-  <!-- Loop through tasks -->
+
   <app-task-item *ngFor="let task of tasks" [task]="task" (deleteTask)="onDeleteTask($event)">
   </app-task-item>
 
   <p *ngIf="tasks.length === 0">No tasks found!</p>
-</div>
+</div> -->
+
+<!-- 
+@if (loading$ | async) {
+  <p>Loading...</p>
+} -->
+@if (loading$ | async) {
+  <div class="spinner">Loading...</div>
+}
+@let err = error$ | async;
+@if (err) {
+  <p>{{ err }}</p>
+}
+
+@for (task of (tasks$ | async) ?? []; track task.id) {
+  <app-task-item [task]="task"></app-task-item>
+}

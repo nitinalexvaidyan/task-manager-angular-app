@@ -4,8 +4,11 @@ import { Task } from './../../models/task.model';
 import { TaskItem } from '../task-item/task-item';
 import { CommonModule } from '@angular/common';
 import { TaskService } from '../../services/task';
-import { retry } from 'rxjs/operators';
 import { NotificationService } from '../../../core/services/notification';
+
+import { Store } from '@ngrx/store';
+import { selectTasks, selectLoading, selectError } from '../../../store/tasks/task.selectors';
+import * as TaskActions from '../../../store/tasks/task.actions';
 
 @Component({
   selector: 'app-task-list',
@@ -15,76 +18,47 @@ import { NotificationService } from '../../../core/services/notification';
   styleUrl: './task-list.scss',
 })
 export class TaskList implements OnInit {
-  // ___ class variables ___
+  private store = inject(Store);
+
   newTaskTitle: string = '';
   newTaskStatus: boolean = true;
   newTaskDesc: string = '';
 
-  tasks: Task[] = [];
-  loading: boolean = false;
-  error: string | null = null;
+  tasks$ = this.store.select(selectTasks);
+  loading$ = this.store.select(selectLoading);
+  error$ = this.store.select(selectError);
 
   private notificationService = inject(NotificationService);
-
-  // ___ Initialisation of component ___
-  constructor(private taskService: TaskService) {
-    console.log('task-list component constructor initialised ...');
-  }
+  private taskService = inject(TaskService);
 
   ngOnInit(): void {
-    console.log('TaskListComponent ngoninit initialized');
-    this.loadTasks();
+    this.store.dispatch(TaskActions.loadTasks());
   }
 
-  // ___ Class methods ___
   addTask() {
     if (this.newTaskTitle) {
       const newTask: Task = {
-        id: this.tasks.length + 1, // backend will assign
+        id: 0,
         title: this.newTaskTitle,
         description: this.newTaskDesc || 'New task',
         completed: this.newTaskStatus,
         createdAt: new Date(),
       };
 
-      this.taskService.createTask(newTask).subscribe({
-        next: () => {
-          this.notificationService.notify('Task created successfully ✅');
-          this.loadTasks(); // reload from API
-          this.newTaskTitle = '';
-          this.newTaskDesc = '';
-        },
-        error: (err) => {
-          console.error(err);
-        },
+      this.taskService.createTask(newTask).subscribe(() => {
+        this.notificationService.notify('Task created successfully ✅');
+
+        this.store.dispatch(TaskActions.loadTasks());
+
+        this.newTaskTitle = '';
+        this.newTaskDesc = '';
       });
     }
   }
 
-  loadTasks() {
-    this.loading = true;
-    this.error = null;
-
-    this.taskService
-      .getTasks()
-      .pipe(retry(3)) // retry logic
-      .subscribe({
-        next: (data) => {
-          this.tasks = data;
-          this.loading = false;
-          this.notificationService.notify('Task fetched successfully ✅');
-        },
-        error: (err) => {
-          console.error(err);
-          this.error = 'Failed to load tasks';
-          this.loading = false;
-        },
-      });
-  }
-
   onDeleteTask(id: number) {
     this.taskService.deleteTask(id).subscribe(() => {
-      this.loadTasks();
+      this.store.dispatch(TaskActions.loadTasks());
     });
   }
 }

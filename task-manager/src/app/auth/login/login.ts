@@ -20,8 +20,8 @@ export class LoginComponent {
   loading = false;
 
   loginForm = this.fb.group({
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(6)]],
+    email: ['nitin.vaidyan@ust.com', [Validators.required, Validators.email]],
+    password: ['123abc', [Validators.required, Validators.minLength(6)]],
   });
 
   get f() {

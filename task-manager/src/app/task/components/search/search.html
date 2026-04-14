@@ -5,7 +5,7 @@
 }
 
 @if (error) {
-  <p>{{ error }}</p>
+  <p>{{ error!!! }}</p>
 }
 
 @for (task of (tasks$ | async) ?? []; track task.id) {
