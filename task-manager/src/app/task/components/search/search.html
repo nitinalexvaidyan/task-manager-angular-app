@@ -1,4 +1,9 @@
 <input [formControl]="searchControl" placeholder="Search tasks..." />
+<select [formControl]="filterControl">
+  <option value="all">All</option>
+  <option value="completed">Completed</option>
+  <option value="pending">Pending</option>
+</select>
 
 @if (loading) {
   <p>Searching...</p>
@@ -11,9 +16,3 @@
 @for (task of (tasks$ | async) ?? []; track task.id) {
   <app-task-item [task]="task"> </app-task-item>
 }
-
-<select [formControl]="filterControl">
-  <option value="all">All</option>
-  <option value="completed">Completed</option>
-  <option value="pending">Pending</option>
-</select>

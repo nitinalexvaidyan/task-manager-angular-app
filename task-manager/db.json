@@ -20,13 +20,6 @@
       "description": "Attempt the capstone project and complete the training",
       "completed": false,
       "createdAt": "2026-03-01T00:00:00.000Z"
-    },
-    {
-      "id": "ZNwt750SGFA",
-      "title": "ggigigig",
-      "description": "gggghg",
-      "completed": false,
-      "createdAt": "2026-04-12T09:32:41.708Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -19,46 +19,17 @@ import * as TaskActions from '../../../store/tasks/task.actions';
 })
 export class TaskList implements OnInit {
   private store = inject(Store);
-
-  newTaskTitle: string = '';
-  newTaskStatus: boolean = true;
-  newTaskDesc: string = '';
-
-  tasks$ = this.store.select(selectTasks);
-  loading$ = this.store.select(selectLoading);
-  error$ = this.store.select(selectError);
-
-  private notificationService = inject(NotificationService);
   private taskService = inject(TaskService);
 
   ngOnInit(): void {
     this.store.dispatch(TaskActions.loadTasks());
   }
 
-  addTask() {
-    if (this.newTaskTitle) {
-      const newTask: Task = {
-        id: 0,
-        title: this.newTaskTitle,
-        description: this.newTaskDesc || 'New task',
-        completed: this.newTaskStatus,
-        createdAt: new Date(),
-      };
+  tasks$ = this.store.select(selectTasks);
+  loading$ = this.store.select(selectLoading);
+  error$ = this.store.select(selectError);
 
-      this.taskService.createTask(newTask).subscribe(() => {
-        this.notificationService.notify('Task created successfully ✅');
-
-        this.store.dispatch(TaskActions.loadTasks());
-
-        this.newTaskTitle = '';
-        this.newTaskDesc = '';
-      });
-    }
-  }
-
-  onDeleteTask(id: number) {
-    this.taskService.deleteTask(id).subscribe(() => {
-      this.store.dispatch(TaskActions.loadTasks());
-    });
+  onDeleteTask(id: any) {
+    this.store.dispatch(TaskActions.deleteTask({ id }));
   }
 }

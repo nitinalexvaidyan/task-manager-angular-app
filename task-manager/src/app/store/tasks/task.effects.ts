@@ -15,21 +15,39 @@ export class TaskEffects {
       delay(1500), // 🔥 ADD THIS (1.5 sec delay)
       // 🔥 listen for action
       ofType(TaskActions.loadTasks),
-
       // 🔥 call API
       switchMap(() =>
         this.taskService.getTasks().pipe(
           // ✅ success
           map((tasks) => TaskActions.loadTasksSuccess({ tasks })),
-
           // ❌ error
           catchError((error) =>
-            of(
-              TaskActions.loadTasksFailure({
-                error: 'Failed to load tasks',
-              }),
-            ),
+            of(TaskActions.loadTasksFailure({ error: 'Failed to load tasks' })),
           ),
+        ),
+      ),
+    ),
+  );
+
+  addTask$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(TaskActions.addTask),
+      switchMap(({ task }) =>
+        this.taskService.createTask(task).pipe(
+          map((createdTask) => TaskActions.addTaskSuccess({ task: createdTask })),
+          catchError(() => of(TaskActions.addTaskFailure({ error: 'Failed to add task' }))),
+        ),
+      ),
+    ),
+  );
+
+  deleteTask$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(TaskActions.deleteTask),
+      switchMap(({ id }) =>
+        this.taskService.deleteTask(id).pipe(
+          map(() => TaskActions.deleteTaskSuccess({ id })),
+          catchError(() => of(TaskActions.deleteTaskFailure({ error: 'Failed to delete task' }))),
         ),
       ),
     ),
