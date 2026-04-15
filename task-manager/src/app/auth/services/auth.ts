@@ -1,5 +1,6 @@
+import { HttpRequest } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, delay } from 'rxjs';
 import { Observable, of } from 'rxjs';
 
 interface AuthState {
@@ -63,15 +64,42 @@ export class AuthService {
   }
 
   login(email: string, password: string): Observable<string> {
-    // 🔥 Fake API (since no backend yet)
+    console.log(`AUTH CHECK: Calling login API for email: ${email} ...`);
+    const payload = {
+      user: email,
+      exp: Math.floor(Date.now() / 1000) + 10, // expires in 30 sec
+    };
 
-    console.log(`Calling login API with creds ...${email} - ${password}`);
-    const tokenDummy = 'dummy-token';
-    // simulate API response (token)
-    return of(tokenDummy);
+    const fakeToken = btoa(JSON.stringify(payload)); // encode
+    return of(fakeToken);
   }
 
   getToken(): string | null {
     return localStorage.getItem(this.tokenKey);
+  }
+
+  decodeToken(token: string): any {
+    try {
+      return JSON.parse(atob(token));
+    } catch {
+      return null;
+    }
+  }
+
+  isTokenExpired(token: string): boolean {
+    const decoded = this.decodeToken(token);
+    if (!decoded?.exp) return true;
+    const currentTime = Math.floor(Date.now() / 1000);
+    return decoded.exp < currentTime;
+  }
+
+  refreshToken(): Observable<string> {
+    console.log('Refreshing token...');
+    const payload = {
+      user: 'refreshed-user',
+      exp: Math.floor(Date.now() / 1000) + 10,
+    };
+    const newToken = btoa(JSON.stringify(payload));
+    return of(newToken).pipe(delay(1000)); // simulate API delay
   }
 }
