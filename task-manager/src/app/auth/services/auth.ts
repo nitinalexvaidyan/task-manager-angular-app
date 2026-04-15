@@ -70,4 +70,8 @@ export class AuthService {
     // simulate API response (token)
     return of(tokenDummy);
   }
+
+  getToken(): string | null {
+    return localStorage.getItem(this.tokenKey);
+  }
 }
