@@ -10,11 +10,12 @@ import { selectTasks, selectLoading, selectError } from '../../../store/tasks/ta
 import { TaskFormComponent } from '../task-form/task-form';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
+import { ActionCellRendererComponent } from '../action-cell-renderer/action-cell-renderer';
 
 @Component({
   selector: 'app-task-list',
   standalone: true,
-  imports: [CommonModule, AgGridAngular, MatIconModule],
+  imports: [CommonModule, AgGridAngular, MatIconModule, ActionCellRendererComponent],
   templateUrl: './task-list.html',
 })
 export class TaskList implements OnInit {
@@ -36,6 +37,12 @@ export class TaskList implements OnInit {
       // 9.5 Enable sorting
       sortable: true,
       // 9.6 Enable filtering
+      // ✅ THIS is where checkbox goes
+      checkboxSelection: true,
+
+      // ✅ Header checkbox (select all)
+      headerCheckboxSelection: true,
+
       filter: true,
       filterParams: {
         filterOptions: ['equals', 'notEqual', 'inRange'],
@@ -72,6 +79,15 @@ export class TaskList implements OnInit {
       filter: true,
       cellRenderer: (params: any) => {
         return params.value ? '✓ Yes' : '✗ No';
+      },
+    },
+    {
+      headerName: 'Actions',
+      width: 150,
+      cellRenderer: ActionCellRendererComponent,
+      cellRendererParams: {
+        onEdit: (data: any) => this.onEditTask(data),
+        onDelete: (data: any) => this.onDeleteTask(data),
       },
     },
   ];
@@ -169,6 +185,18 @@ export class TaskList implements OnInit {
   // Deselect all rows
   deselectAll(): void {
     this.gridApi.deselectAll();
+  }
+
+  onEditTask(task: any): void {
+    console.log('Edit clicked', task);
+  }
+
+  onDeleteTask(task: any): void {
+    console.log('Delete clicked', task);
+    if (!confirm('Are you sure you want to delete?')) return;
+
+    // 🔥 Dispatch action instead of calling service
+    this.store.dispatch(TaskActions.deleteTask({ id: task.id }));
   }
 
   openDialog() {

@@ -209,27 +209,6 @@
       "description": "Complete task number 30",
       "completed": false,
       "createdAt": "2026-04-14T11:36:19.609Z"
-    },
-    {
-      "id": "31",
-      "title": "Learn Angular",
-      "description": "This is to learn angular",
-      "completed": false,
-      "createdAt": "2026-04-15T03:21:35.360Z"
-    },
-    {
-      "id": "32",
-      "title": "asasfa",
-      "description": "fasfas",
-      "completed": false,
-      "createdAt": "2026-04-15T06:13:04.740Z"
-    },
-    {
-      "id": "NwcUFW9T7Go",
-      "title": "Ddd",
-      "description": "d",
-      "completed": false,
-      "createdAt": "2026-04-15T08:04:25.060Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
