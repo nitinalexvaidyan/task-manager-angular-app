@@ -7,11 +7,25 @@ import { Task } from '../../../task/models/task.model';
 import { NotificationService } from '../../../core/services/notification';
 import { Store } from '@ngrx/store';
 import * as TaskActions from '../../../store/tasks/task.actions';
+import { MatDialogRef } from '@angular/material/dialog';
+import { MatSnackBarModule, MatSnackBar } from '@angular/material/snack-bar';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-task-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatSnackBarModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatDialogModule,
+  ],
   templateUrl: './task-form.html',
 })
 export class TaskFormComponent {
@@ -20,6 +34,8 @@ export class TaskFormComponent {
   private router = inject(Router);
   private notificationService = inject(NotificationService);
   private store = inject(Store);
+  private dialogRef = inject(MatDialogRef<TaskFormComponent>);
+  private snackBar = inject(MatSnackBar);
 
   newTaskTitle: string = '';
   newTaskStatus: boolean = true;
@@ -47,7 +63,12 @@ export class TaskFormComponent {
     };
 
     this.store.dispatch(TaskActions.addTask({ task: newTask }));
-    this.notificationService.notify('Task created successfully ✅');
-    this.router.navigate(['/tasks']);
+    // this.notificationService.notify('Task created successfully ✅');
+    this.snackBar.open('Task created successfully ✅', 'Close', { duration: 3000 });
+    this.dialogRef.close();
+  }
+
+  closeDialog() {
+    this.dialogRef.close();
   }
 }

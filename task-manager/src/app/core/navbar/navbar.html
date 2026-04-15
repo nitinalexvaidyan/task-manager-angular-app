@@ -1,15 +1,18 @@
-<nav class="navbar">
-  <div class="navbar-brand">
-    <h1>📋 Task Manager</h1>
-  </div>
-  <div class="navbar-links">
-    <a routerLink="/tasks" *ngIf="isAuthenticated">Tasks</a>
-    <a routerLink="/create-task" *ngIf="isAuthenticated">Create Task</a>
-    <a routerLink="/search" *ngIf="isAuthenticated">Search Task</a>
-    <a routerLink="/login" *ngIf="!isAuthenticated">Login</a>
-    <button (click)="onLogout()" *ngIf="isAuthenticated">Logout</button>
-  </div>
-  @if (message) {
-    <div class="notification">{{ message }}</div>
+<mat-toolbar color="primary" class="navbar">
+  <!-- Left side -->
+  <span class="brand">📋 Task Manager</span>
+
+  <!-- Spacer -->
+  <span class="spacer"></span>
+
+  <!-- Right side -->
+  <a mat-button routerLink="/tasks">Tasks</a>
+  <a mat-button routerLink="/search">Search</a>
+  <!-- <a mat-button routerLink="/create-task">Create Task</a> -->
+
+  @if (isAuthenticated) {
+    <button mat-button (click)="onLogout()">Logout</button>
+  } @else {
+    <!-- <a mat-button routerLink="/login">Login</a> -->
   }
-</nav>
+</mat-toolbar>

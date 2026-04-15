@@ -4,11 +4,13 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from '../../auth/services/auth';
 import { Subject, takeUntil } from 'rxjs';
 import { NotificationService } from '../../core/services/notification';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterModule, CommonModule],
+  imports: [MatToolbarModule, MatButtonModule, RouterModule, CommonModule],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })

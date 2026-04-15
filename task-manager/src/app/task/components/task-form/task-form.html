@@ -1,11 +1,22 @@
-<form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
-  <input formControlName="title" placeholder="Title" />
+<h2 mat-dialog-title>Add Task</h2>
 
-  @if (f['title'].invalid && f['title'].touched) {
-    <p>Title min 3 chars</p>
-  }
+<div mat-dialog-content>
+  <form [formGroup]="taskForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Title</mat-label>
+      <input matInput formControlName="title" />
+    </mat-form-field>
 
-  <input formControlName="description" placeholder="Description" />
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <input matInput formControlName="description" />
+    </mat-form-field>
+  </form>
+</div>
 
-  <button type="submit" [disabled]="taskForm.invalid">Create Task</button>
-</form>
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="closeDialog()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="taskForm.invalid">
+    Create
+  </button>
+</div>

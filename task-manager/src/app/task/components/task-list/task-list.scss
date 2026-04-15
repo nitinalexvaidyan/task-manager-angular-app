@@ -48,3 +48,9 @@
   align-items: center;
   z-index: 1000;
 }
+
+.action-bar {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 20px;
+}

@@ -18,12 +18,10 @@ export class TaskEffects {
       // 🔥 call API
       switchMap(() =>
         this.taskService.getTasks().pipe(
-          // ✅ success
-          map((tasks) => TaskActions.loadTasksSuccess({ tasks })),
-          // ❌ error
+          map((tasks) => TaskActions.loadTasksSuccess({ tasks })), // ✅ success
           catchError((error) =>
             of(TaskActions.loadTasksFailure({ error: 'Failed to load tasks' })),
-          ),
+          ), // ❌ error
         ),
       ),
     ),
