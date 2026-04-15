@@ -1,7 +1,10 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';
 import { App } from './app/app';
-// import { routes } from './app/app.routes';
+import { ModuleRegistry, AllCommunityModule } from 'ag-grid-community';
+import { CellSelectionModule } from 'ag-grid-enterprise';
+import { ExcelExportModule } from 'ag-grid-enterprise';
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+ModuleRegistry.registerModules([AllCommunityModule, CellSelectionModule, ExcelExportModule]);
+
+bootstrapApplication(App, appConfig).catch((err) => console.error(err));

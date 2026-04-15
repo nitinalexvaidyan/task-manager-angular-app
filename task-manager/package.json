@@ -23,6 +23,9 @@
     "@ngrx/entity": "^21.1.0",
     "@ngrx/store": "^21.1.0",
     "@ngrx/store-devtools": "^21.1.0",
+    "ag-grid-angular": "^35.2.1",
+    "ag-grid-community": "^35.2.1",
+    "ag-grid-enterprise": "^35.2.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
