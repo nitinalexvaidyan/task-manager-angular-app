@@ -1,4 +1,13 @@
+.dialog-content {
+  padding-top: 20px;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px; /* 🔥 spacing between fields */
+}
+
 .full-width {
   width: 100%;
-  margin-bottom: 15px;
 }

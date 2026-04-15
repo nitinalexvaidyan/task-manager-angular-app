@@ -3,11 +3,14 @@
   align-items: center;
 }
 
-.brand {
-  font-size: 20px;
-  font-weight: bold;
-}
-
 .spacer {
   flex: 1;
+}
+
+.brand {
+  text-decoration: none; /* remove underline */
+  color: white; /* match toolbar */
+  font-size: 25px;
+  font-weight: bold;
+  cursor: pointer;
 }

@@ -1,52 +1,69 @@
-@if (loading$ | async) {
-  <div class="spinner-container">
-    <div class="spinner"></div>
+<div class="page-container">
+  <!-- Loading -->
+  @if (loading$ | async) {
+    <div class="spinner-container">
+      <div class="spinner"></div>
+    </div>
+  }
+
+  <!-- Error -->
+  @let err = error$ | async;
+  @if (err) {
+    <p class="error">{{ err }}</p>
+  }
+
+  <div class="content-wrapper">
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <button mat-raised-button color="accent" (click)="openDialog()">
+        <mat-icon>add</mat-icon>
+        Create Task
+      </button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+      <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+        <!-- Title Column -->
+        <ng-container matColumnDef="title">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Title</th>
+          <td mat-cell *matCellDef="let task">{{ task.title }}</td>
+        </ng-container>
+
+        <!-- Description Column -->
+        <ng-container matColumnDef="description">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Description</th>
+          <td mat-cell *matCellDef="let task">{{ task.description }}</td>
+        </ng-container>
+
+        <!-- Status Column -->
+        <ng-container matColumnDef="completed">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+          <td mat-cell *matCellDef="let task">
+            {{ task.completed ? '✅ Completed' : '⏳ Pending' }}
+          </td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let task">
+            <button mat-button color="warn" (click)="onDeleteTask(task.id)">
+              Delete <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <!-- Header -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+        <!-- Rows -->
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+
+    <!-- Paginator -->
+    <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons>
+    </mat-paginator>
   </div>
-}
-
-@let err = error$ | async;
-@if (err) {
-  <p>{{ err }}</p>
-}
-
-<button mat-raised-button color="accent" (click)="openDialog()">
-  <mat-icon>add</mat-icon>
-  Create Task
-</button>
-
-<table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
-  <!-- Title Column -->
-  <ng-container matColumnDef="title">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>Title</th>
-    <td mat-cell *matCellDef="let task">{{ task.title }}</td>
-  </ng-container>
-
-  <!-- Description Column -->
-  <ng-container matColumnDef="description">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>Description</th>
-    <td mat-cell *matCellDef="let task">{{ task.description }}</td>
-  </ng-container>
-
-  <!-- Status Column -->
-  <ng-container matColumnDef="completed">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
-    <td mat-cell *matCellDef="let task">
-      {{ task.completed ? '✅ Completed' : '⏳ Pending' }}
-    </td>
-  </ng-container>
-
-  <!-- Actions Column -->
-  <ng-container matColumnDef="actions">
-    <th mat-header-cell *matHeaderCellDef>Actions</th>
-    <td mat-cell *matCellDef="let task">
-      <button mat-button color="warn" (click)="onDeleteTask(task.id)">Delete</button>
-    </td>
-  </ng-container>
-
-  <!-- Header -->
-  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-
-  <!-- Rows -->
-  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-</table>
-<mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons> </mat-paginator>
+</div>

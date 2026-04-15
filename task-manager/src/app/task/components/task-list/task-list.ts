@@ -38,11 +38,10 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class TaskList implements OnInit {
   private store = inject(Store);
-  private taskService = inject(TaskService);
   private dialog = inject(MatDialog);
   private snackBar = inject(MatSnackBar);
 
-  dataSource = new MatTableDataSource<any>([]);
+  dataSource = new MatTableDataSource<Task>([]);
   @ViewChild(MatSort) sort!: MatSort;
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
@@ -75,7 +74,7 @@ export class TaskList implements OnInit {
 
   openDialog() {
     this.dialog.open(TaskFormComponent, {
-      width: '750px', // 🔥 increase
+      width: '800px', // 🔥 increase
       maxWidth: '90vw', // 🔥 responsive
       panelClass: 'custom-dialog',
     });
