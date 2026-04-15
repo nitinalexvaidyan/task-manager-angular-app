@@ -13,12 +13,13 @@ import { TASK_FEATURE_KEY } from './store/tasks/task.state';
 import { TaskEffects } from './store/tasks/task.effects';
 import { loggingInterceptor } from '../app/core/interceptors/logging-interceptor';
 import { loadingInterceptor } from '../app/core/interceptors/loading-interceptor';
+import { errorInterceptor } from '../app/core/interceptors/error-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     // provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideHttpClient(withInterceptors([loggingInterceptor, loadingInterceptor])),
+    provideHttpClient(withInterceptors([loggingInterceptor, loadingInterceptor, errorInterceptor])),
     provideStore({ [TASK_FEATURE_KEY]: taskReducer }), // empty for now
     provideEffects([TaskEffects]),
     provideStoreDevtools({ maxAge: 25, logOnly: false }), // set true in prod
