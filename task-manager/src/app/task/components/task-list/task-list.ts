@@ -128,25 +128,26 @@ export class TaskList implements OnInit {
     },
   };
 
+  tasks$ = this.store.select(selectTasks);
   loading$ = this.store.select(selectLoading);
   error$ = this.store.select(selectError);
 
   ngOnInit(): void {
     this.store.dispatch(TaskActions.loadTasks());
 
-    this.store.select(selectTasks).subscribe((tasks) => {
-      if (tasks && tasks.length > 0) {
-        const formattedTasks = tasks.map((task) => ({
-          ...task,
-          id: Number(task.id), // 🔥 FIX
-          createdAt: new Date(task.createdAt), // 🔥 FIX
-        }));
+    // this.store.select(selectTasks).subscribe((tasks) => {
+    //   if (tasks && tasks.length > 0) {
+    //     const formattedTasks = tasks.map((task) => ({
+    //       ...task,
+    //       id: Number(task.id), // 🔥 FIX
+    //       createdAt: new Date(task.createdAt), // 🔥 FIX
+    //     }));
 
-        this.rowData = [...tasks]; // 🔥 trigger change detection
-        console.log(' tasks:', tasks);
-        console.log('rowData tasks:', this.rowData);
-      }
-    });
+    //     this.rowData = [...tasks]; // 🔥 trigger change detection
+    //     console.log(' tasks:', tasks);
+    //     console.log('rowData tasks:', this.rowData);
+    //   }
+    // });
   }
 
   // 9.13 onGridReady event handler

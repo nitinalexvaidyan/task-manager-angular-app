@@ -18,7 +18,18 @@ export class TaskEffects {
       // 🔥 call API
       switchMap(() =>
         this.taskService.getTasks().pipe(
-          map((tasks) => TaskActions.loadTasksSuccess({ tasks })), // ✅ success
+          // 🔥 FORMAT DATA HERE
+          map((tasks) => {
+            console.log('API tasks:', tasks); // ✅ HERE
+            const formattedTasks = tasks.map((task) => ({
+              ...task,
+              id: Number(task.id),
+              createdAt: new Date(task.createdAt),
+            }));
+            console.log('Formatted tasks:', formattedTasks); // ✅ HERE
+            return TaskActions.loadTasksSuccess({ tasks: formattedTasks });
+          }),
+
           catchError((error) =>
             of(TaskActions.loadTasksFailure({ error: 'Failed to load tasks' })),
           ), // ❌ error
