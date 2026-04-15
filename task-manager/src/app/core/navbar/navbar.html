@@ -4,14 +4,10 @@
   <!-- Spacer -->
   <span class="spacer"></span>
 
-  <!-- Right side -->
-  <a mat-button routerLink="/tasks">Tasks</a>
-  <a mat-button routerLink="/search">Search</a>
-  <!-- <a mat-button routerLink="/create-task">Create Task</a> -->
-
   @if (isAuthenticated) {
+    <!-- Right side -->
+    <a mat-button routerLink="/tasks">Tasks</a>
+    <a mat-button routerLink="/search">Search</a>
     <button mat-button (click)="onLogout()">Logout</button>
-  } @else {
-    <!-- <a mat-button routerLink="/login">Login</a> -->
   }
 </mat-toolbar>

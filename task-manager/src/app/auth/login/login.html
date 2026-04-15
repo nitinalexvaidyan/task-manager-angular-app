@@ -1,15 +1,32 @@
-<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-  <input type="email" formControlName="email" placeholder="EmailPH" />
+<div class="login-container">
+  <mat-card class="login-card">
+    <h2 class="title">Login</h2>
 
-  @if (f['email'].invalid && f['email'].touched) {
-    <p>Email invalid</p>
-  }
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="form">
+      <!-- Email -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" />
 
-  <input type="password" formControlName="password" placeholder="PasswordPH" />
+        @if (f['email'].invalid && f['email'].touched) {
+          <mat-error>Enter a valid email</mat-error>
+        }
+      </mat-form-field>
 
-  @if (f['password'].invalid && f['password'].touched) {
-    <p>Password min 6 chars</p>
-  }
+      <!-- Password -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" />
 
-  <button type="submit" [disabled]="loginForm.invalid">Login</button>
-</form>
+        @if (f['password'].invalid && f['password'].touched) {
+          <mat-error>Minimum 6 characters</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Button -->
+      <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid">
+        Login
+      </button>
+    </form>
+  </mat-card>
+</div>
