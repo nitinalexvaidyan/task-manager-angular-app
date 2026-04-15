@@ -16,13 +16,23 @@ import { loadingInterceptor } from '../app/core/interceptors/loading-interceptor
 import { errorInterceptor } from '../app/core/interceptors/error-interceptor';
 import { retryInterceptor } from '../app/core/interceptors/retry-interceptor';
 import { authInterceptor } from '../app/core/interceptors/auth-interceptor';
+import { offlineInterceptor } from '../app/core/interceptors/offline-interceptor';
+
+import { ErrorHandler } from '@angular/core';
+import { GlobalErrorHandler } from '../app/core/global-error-handler';
+
 export const appConfig: ApplicationConfig = {
   providers: [
+    {
+      provide: ErrorHandler,
+      useClass: GlobalErrorHandler,
+    },
     // provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideHttpClient(
       withInterceptors([
         loggingInterceptor,
+        offlineInterceptor,
         authInterceptor,
         loadingInterceptor,
         retryInterceptor,

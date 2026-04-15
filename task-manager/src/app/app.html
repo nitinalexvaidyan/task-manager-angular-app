@@ -1,12 +1,18 @@
 <app-navbar></app-navbar>
-<main class="app-main">
-  @if (loadingService.loading$ | async) {
-    <div class="overlay">
-      <mat-spinner></mat-spinner>
-    </div>
-  }
-  <router-outlet></router-outlet>
-</main>
+
+@if (!(networkService.networkStatus$ | async)) {
+  <div class="offline-banner">You are offline</div>
+} @else {
+  <main class="app-main">
+    @if (loadingService.loading$ | async) {
+      <div class="overlay">
+        <mat-spinner></mat-spinner>
+      </div>
+    }
+    <router-outlet></router-outlet>
+  </main>
+}
+
 <footer class="app-footer">
   <p>&copy; 2026 Task Manager App</p>
 </footer>

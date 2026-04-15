@@ -4,6 +4,7 @@ import { RouterOutlet, RouterLink, RouterLinkActive, RouterModule } from '@angul
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { LoadingService } from '../app/core/services/loading';
+import { NetworkService } from '../app/core/services/network';
 import { AsyncPipe } from '@angular/common';
 
 @Component({
@@ -22,5 +23,8 @@ import { AsyncPipe } from '@angular/common';
 })
 export class App {
   protected readonly title = signal('task-manager');
-  constructor(public loadingService: LoadingService) {}
+  constructor(
+    public loadingService: LoadingService,
+    public networkService: NetworkService,
+  ) {}
 }
